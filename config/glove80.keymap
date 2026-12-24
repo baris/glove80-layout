@@ -263,7 +263,30 @@
 
     /* Custom Defined Behaviors */
 / {
-    
+    macros {
+        select_usb_work: select_usb_work {
+            label = "SELECT_USB_WORK";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings
+                = <&out OUT_USB>
+                , <&rgb_ug RGB_ON>
+                , <&rgb_ug RGB_EFS_CMD 0>
+                , <&rgb_ug RGB_COLOR_HSB(210, 100, 16)>;
+        };
+
+        select_bt_personal: select_bt_personal {
+            label = "SELECT_BT_PERSONAL";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings
+                = <&out OUT_BLE>
+                , <&bt BT_SEL 0>
+                , <&rgb_ug RGB_ON>
+                , <&rgb_ug RGB_EFS_CMD 0>
+                , <&rgb_ug RGB_COLOR_HSB(30, 100, 16)>;
+        };
+    };
 };
 
     /* Automatically generated keymap */
@@ -285,7 +308,7 @@
 
         layer_Lower {
             bindings = <
-         &kp C_BRI_DN  &kp C_BRI_UP  &kp C_PREV  &kp C_NEXT   &kp C_PP                                                                       &kp C_MUTE  &kp C_VOL_DN  &kp C_VOL_UP   &none   &none
+         &kp C_BRI_DN  &kp C_BRI_UP  &kp C_PREV  &kp C_NEXT   &kp C_PP                                                                       &kp C_MUTE  &kp C_VOL_DN  &kp C_VOL_UP  &select_usb_work  &select_bt_personal
                &trans         &none       &none       &none      &none     &none                                                      &none       &none         &none         &none   &none   &none
                &trans         &none       &none     &kp DQT  &kp EQUAL  &kp PLUS                                                  &kp MINUS   &kp UNDER       &kp SQT         &none   &none   &none
                &trans         &none       &none    &kp AMPS   &kp LBRC  &kp LPAR                                                   &kp RPAR    &kp RBRC      &kp STAR         &none   &none   &none
