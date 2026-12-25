@@ -281,6 +281,7 @@
             #binding-cells = <0>;
             bindings
                 = <&out OUT_BLE>
+                , <&bt BT_SEL 0>
                 , <&bt BT_SEL 2>
                 , <&rgb_ug RGB_ON>
                 , <&rgb_ug RGB_EFS_CMD 0>
